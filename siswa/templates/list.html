@@ -1,0 +1,58 @@
+
+{% extends 'base.html' %}
+
+{% block title %} Daftar Siswa {% endblock %}
+
+{% block content %} 
+
+    <div class="flex justify-between items-start">
+
+    <div>
+        <h1 class="text-3xl font-bold text-slate-900">
+            Daftar Siswa
+        </h1>
+        <p class="text-gray-600">
+            Halaman daftar siswa-siswa kelas X - HSI Boarding School Purworejo
+        </p>
+        <h3 class="text-xl font-bold text-slate-900 mt-6 mb-2"></h3>
+    </div>
+    <a href="{% url 'siswa_create' %}"
+       class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">
+        + Tambah Siswa
+    </a>
+</div>
+    
+    
+<table class="w-full bg-dark border-collapse text-sm shadow-sm border border-gray-300 mt-6">
+        <thead>
+            <tr>
+                <th class="p-3 font-semibold text-left border-b border-slate-200">ID</th>
+                <th class="p-3 font-semibold text-left border-b border-slate-200">Nama</th>
+                <th class="p-3 font-semibold text-left border-b border-slate-200">Umur</th>
+                <th class="p-3 font-semibold text-left border-b border-slate-200">Tanggal Lahir</th>
+                <th class="p-3 font-semibold text-left border-b border-slate-200">Status Kehadiran</th>
+                <th class="p-3 font-semibold text-left border-b border-slate-200">Nilai Rata-rata</th> 
+                <th class="p-3 font-semibold text-left border-b border-slate-200">Aksi</th> 
+            </tr>
+        </thead>
+
+        
+            <!-- ntar disini isi data dari db nya -->
+             {% for siswa in data %}
+                <tr>
+                    <td class="p-3 border border-slate-200">{{ siswa.id }}</td>
+                    <td class="p-3 border border-slate-200">{{ siswa.nama }}</td>
+                    <td class="p-3 border border-slate-200">{{ siswa.umur }}</td>
+                    <td class="p-3 border border-slate-200">{{ siswa.tngl_lahir }}</td>
+                    <td class="p-3 border border-slate-200">{{ siswa.status_hadir }}</td>
+                    <td class="p-3 border border-slate-200">{{ siswa.nilai_akhir }}</td>                   
+                    <td class="p-3 border border-slate-200"> 
+                    <a href="{% url 'siswa_detail' siswa.id %}" class="px-3 py-1 rounded-md bg-blue-100 text-blue-700 hover:bg-blue-200 mx-2">Detail </a>
+                    <a href="{% url 'siswa_update' siswa.id %}" class="px-3 py-1 rounded-md bg-yellow-100 text-yellow-700 hover:bg-yellow-200 mx-2">  Edit</a>
+                    <a href="{% url 'siswa_delete' siswa.id %}" class="px-3 py-1 rounded-md bg-red-100 text-red-700 hover:bg-red-200 mx-2">  Hapus</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

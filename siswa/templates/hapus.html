@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Hapus Siswa
+{% endblock %}
+
+{% block content %}
+
+<div class="max-w-xl mx-auto mt-10">
+    <div class="bg-white rounded-xl shadow-md p-8">
+
+        <div class="text-center">
+
+            <div class="w-16 h-16 mx-auto mb-4 flex items-center justify-center rounded-full bg-red-100">
+                <span class="text-3xl">🗑️</span>
+            </div>
+
+            <h1 class="text-2xl font-bold text-slate-800 mb-2">
+                Hapus Siswa
+            </h1>
+
+            <p class="text-slate-600 mb-6">
+                Apakah kamu yakin ingin menghapus data siswa dengan ID
+                <span class="font-semibold text-red-500">
+                    {{ id }}
+                </span> ?
+            </p>
+
+        </div>
+
+        <form method="post" class="flex justify-center gap-3">
+            {% csrf_token %}
+
+            <button
+                type="submit"
+                class="px-5 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg transition">
+                Ya, Hapus
+            </button>
+
+            <a
+                href="/siswa/"
+                class="px-5 py-2 bg-slate-500 hover:bg-slate-600 text-white rounded-lg transition">
+                Batal
+            </a>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}
